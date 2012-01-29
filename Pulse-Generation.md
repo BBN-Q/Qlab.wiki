@@ -1,6 +1,5 @@
-Pulse Generation Documentation
-==============================
-
+Pulse Generation
+================
 Pulses specified using the `PatternGen` class. The pulse and channel parameters are stored in a parameter bundle file.
 
 Initial setup
