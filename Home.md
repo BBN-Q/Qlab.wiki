@@ -3,6 +3,10 @@ Welcome to the Qlab wiki!
 Release Notes
 =============
 
+Next release
+------------
+* Dramatic speed improvements in PatternGen. pg.bufferPulse() and pg.pulseFunction() are now at least 10x faster.
+
 Version 0.3.1
 -------------
 * Adds README information
