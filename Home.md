@@ -20,4 +20,4 @@ Version 0.3
 Usage Topics
 =====
 
-* [Pulse generation](Pulse-Generation)
+* [[Pulse Generation]]
