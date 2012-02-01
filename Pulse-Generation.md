@@ -4,7 +4,7 @@ Pulses specified using the `PatternGen` class. The pulse and channel parameters 
 
 Initial setup
 -------------
-Use the MATLAB `setpref('pulseParamsBundleFile', path)` command to set the path where this file is stored (eg. `experiments/muWaveDetection/cfg/pulseParamBundles.mat`). To create the initial version of this parameter file, copy `pulseParams.example.mat` to `pulseParams.mat`. This file contains MATLAB dictionaries, with parameters keyed to qubit names or channel names.
+Use the MATLAB `setpref('pulseParamsBundleFile', path)` command to set the path where this file is stored (eg. `experiments/muWaveDetection/cfg/pulseParamBundles.mat`). To create the initial version of this parameter file, copy `pulseParams.example.json` to `pulseParams.json`. This file contains MATLAB dictionaries, with parameters keyed to qubit names or channel names. The JSON format is human-readable, but you can also use `PulseParamGUI` to create/edit this file.
 
 ### Parameters keyed to qubit name
 
@@ -22,6 +22,6 @@ Use the MATLAB `setpref('pulseParamsBundleFile', path)` command to set the path 
 * offset - channel offset in DAC levels. For the TekAWGs, set this to 8192. For the BBNAPS, set it to 0.
 * bufferPadding - pad pulse buffers by this number of points on each side
 * bufferReset - minimum time between buffer pulses
-* bufferDelay - delay of buffer channel in # of samples. This value should always be positive and represents a shift to the left (this is inconsistent with the 'delay' parameter and is liable to be changed)
+* bufferDelay - shifts buffer channel by this # of samples. Same sign convention as *delay*.
 * correctionT - amplitude imbalance and phase error correction matrix
 * passThru - set to true if using this channel with a BBN APS
