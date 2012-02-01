@@ -4,7 +4,7 @@ Pulses specified using the `PatternGen` class. The pulse and channel parameters 
 
 Initial setup
 -------------
-Use the MATLAB `setpref('pulseParamsBundleFile', path)` command to set the path where this file is stored (eg. `experiments/muWaveDetection/cfg/pulseParamBundles.mat`). To create the initial version of this parameter file, copy `pulseParams.example.json` to `pulseParams.json`. This file contains MATLAB dictionaries, with parameters keyed to qubit names or channel names. The JSON format is human-readable, but you can also use `PulseParamGUI` to create/edit this file.
+Use the MATLAB `setpref('pulseParamsBundleFile', path)` command to set the path where this file is stored (eg. `experiments/muWaveDetection/cfg/pulseParams.json`). To create the initial version of this parameter file, copy `pulseParams.example.json` to `pulseParams.json`. This file contains MATLAB dictionaries, with parameters keyed to qubit names or channel names. The JSON format is human-readable, but you can also use `PulseParamGUI` to create/edit this file.
 
 ### Parameters keyed to qubit name
 
