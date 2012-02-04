@@ -24,4 +24,4 @@ Use the MATLAB `setpref('qlab', 'pulseParamsBundleFile', path)` command to set t
 * bufferReset - minimum time between buffer pulses
 * bufferDelay - shifts buffer channel by this # of samples. Same sign convention as *delay*.
 * correctionT - amplitude imbalance and phase error correction matrix
-* passThru - set to true if using this channel with a BBN APS
+* linkList - set to true if using this channel with a BBN APS
