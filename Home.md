@@ -6,6 +6,10 @@ Release Notes
 Next release
 ------------
 * Dramatic speed improvements in PatternGen. pg.bufferPulse() and pg.pulseFunction() are now at least 10x faster.
+* Qubit->channel mapping now stored in human-readable JSON files
+* Firmware improvements to the BBN APS
+* Semi-definite programming code for maximum likelihood estimation of process tomography data
+* Experiment quick-picker for TimeDomain
 
 Version 0.3.1
 -------------
