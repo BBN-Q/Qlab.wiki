@@ -3,7 +3,7 @@ Welcome to the Qlab wiki!
 Release Notes
 =============
 
-Next release
+Version 0.4
 ------------
 * Dramatic speed improvements in PatternGen. pg.bufferPulse() and pg.pulseFunction() are now at least 10x faster.
 * Qubit->channel mapping now stored in human-readable JSON files
