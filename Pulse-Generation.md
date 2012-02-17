@@ -15,7 +15,7 @@ Use the MATLAB commands `setpref('qlab', 'pulseParamsBundleFile', path)` and `se
 * pulseLength - total pulse length (eg, 4*sigma) in samples
 * pulseType - (eg. 'square', 'gauss', 'drag')
 * buffer - space to put between points, in samples
-* modFrequency - the detuning of the qubit from the pulsing frame (e.g. if the carrier frequency is 4.1 GHz and the qubit frequency is 4.0 GHz, then this is -100e6)
+* modFrequency - the detuning of the qubit from the pulsing frame in MHz (e.g. if the carrier frequency is 4.1 GHz and the qubit frequency is 4.0 GHz, then this is -100)
 
 ### Parameters keyed to channel name
 
@@ -25,5 +25,5 @@ Use the MATLAB commands `setpref('qlab', 'pulseParamsBundleFile', path)` and `se
 * bufferReset - minimum time between buffer pulses
 * bufferDelay - shifts buffer channel by this # of samples. Same sign convention as *delay*.
 * correctionT - amplitude imbalance and phase error correction matrix
-* samplingRate - the output sample rate of the channel in samples/second.
+* samplingRate - the output sample rate of the channel in GS/s.
 * linkList - set to true to enable link list generation (i.e. if using this channel with a BBN APS)
