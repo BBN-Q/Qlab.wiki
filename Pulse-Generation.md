@@ -1,10 +1,10 @@
 Pulse Generation
 ================
-Pulses specified using the `PatternGen` class. The pulse and channel parameters are stored in a parameter bundle file.
+Pulses specified using the `PatternGen` class. The pulse and channel parameters are stored in two parameter files.
 
 Initial setup
 -------------
-Use the MATLAB `setpref('qlab', 'pulseParamsBundleFile', path)` command to set the path where this file is stored (eg. `experiments/muWaveDetection/cfg/pulseParams.json`). To create the initial version of this parameter file, copy `pulseParams.example.json` to `pulseParams.json`. This file contains MATLAB dictionaries, with parameters keyed to qubit names or channel names. The JSON format is human-readable, but you can also use `PulseParamGUI` to create/edit this file.
+Use the MATLAB commands `setpref('qlab', 'pulseParamsBundleFile', path)` and `setpref('qlab', 'Qubit2ChannelMap', path)` to set the path where these files are stored (eg. `experiments/muWaveDetection/cfg/pulseParams.json` and `experiments/muWaveDetection/cfg/Qubit2Channel.json`). To create the initial versions of these parameter files, copy the 'example' files in the `cfg` directory (e.g. copy `pulseParams.example.json` to `pulseParams.json`). These files contain pulse parameters keyed to qubit names and channel names. The JSON format is human-readable, but you can also use `PulseParamGUI` to create/edit the `pulseParam.json` file.
 
 ### Parameters keyed to qubit name
 
@@ -15,6 +15,7 @@ Use the MATLAB `setpref('qlab', 'pulseParamsBundleFile', path)` command to set t
 * pulseLength - total pulse length (eg, 4*sigma) in samples
 * pulseType - (eg. 'square', 'gauss', 'drag')
 * buffer - space to put between points, in samples
+* modFrequency - the detuning of the qubit from the pulsing frame (e.g. if the carrier frequency is 4.1 GHz and the qubit frequency is 4.0 GHz, then this is -100e6)
 
 ### Parameters keyed to channel name
 
@@ -24,4 +25,5 @@ Use the MATLAB `setpref('qlab', 'pulseParamsBundleFile', path)` command to set t
 * bufferReset - minimum time between buffer pulses
 * bufferDelay - shifts buffer channel by this # of samples. Same sign convention as *delay*.
 * correctionT - amplitude imbalance and phase error correction matrix
-* linkList - set to true if using this channel with a BBN APS
+* samplingRate - the output sample rate of the channel in samples/second.
+* linkList - set to true to enable link list generation (i.e. if using this channel with a BBN APS)
