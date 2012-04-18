@@ -27,3 +27,66 @@ Use the MATLAB commands `setpref('qlab', 'pulseParamsBundleFile', path)` and `se
 * correctionT - amplitude imbalance and phase error correction matrix
 * samplingRate - the output sample rate of the channel in GS/s.
 * linkList - set to true to enable link list generation (i.e. if using this channel with a BBN APS)
+
+Example use
+-----------
+
+Here is an example Hahn echo experiment producing output for the BBN APS:
+
+    basename = 'Echo';
+    fixedPt = 20000;
+    cycleLength = 24000;
+
+    % load config parameters from file
+    params = jsonlab.loadjson(getpref('qlab', 'pulseParamsBundleFile'));
+    qubit = 'q1';
+    qParams = params.(qubit);
+    qubitMap = jsonlab.loadjson(getpref('qlab','Qubit2ChannelMap'));
+    IQkey = qubitMap.(qubit).IQkey;
+
+    pg = PatternGen('dPiAmp', qParams.piAmp,
+        'dPiOn2Amp', qParams.pi2Amp,...
+        'dSigma', qParams.sigma,...
+        'dPulseType', qParams.pulseType,...
+        'dDelta', qParams.delta,...
+        'correctionT', params.(IQkey).T,...
+        'dBuffer', qParams.buffer,...
+        'dPulseLength', qParams.pulseLength,...
+        'cycleLength', cycleLength,...
+        'linkList', params.(IQkey).linkListMode);
+
+    numsteps = 100;
+    stepsize = 60;
+    delaypts = 0:stepsize:(numsteps-1)*stepsize;
+    anglepts = 0:pi/8:(numsteps-1)*pi/8;
+    patseq = {{...
+        pg.pulse('X90p'), ...
+        pg.pulse('QId', 'width', delaypts), ...
+        pg.pulse('Yp'), ...
+        pg.pulse('QId', 'width', delaypts), ...
+        pg.pulse('U90p', 'angle', anglepts), ...
+        }};
+
+    ChParams = params.BBNAPS12;
+    nbrRepeats = 1;
+    nbrPatterns = length(patseq)*nbrRepeats;
+    segments = nbrPatterns*numsteps;
+    fprintf('Number of sequences: %i\n', segments);
+
+    for n = 1:nbrPatterns;
+        IQ_seq{n} = pg.build(patseq{floor((n-1)/nbrRepeats)+1}, numsteps, ChParams.delay, fixedPt);
+    
+        % to put a trigger in each sequence, uncomment the following line
+        %IQ_seq{n} = pg.addTrigger(IQ_seq{n}, fixedPt - 100, 100);
+    end
+
+    % concatenate link lists
+    ch12seq = IQ_seq{1};
+    for n = 2:(nbrPatterns)
+        for m = 1:length(IQ_seq{n}.linkLists)
+            ch12seq.linkLists{end+1} = IQ_seq{n}.linkLists{m};
+        end
+    end
+
+    % export with the same sequence on channels 1&2 and 3&4
+    exportAPSConfig(myexportdir, basename, ch12seq, ch12seq);
