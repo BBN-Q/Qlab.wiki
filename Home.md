@@ -3,6 +3,23 @@ Welcome to the Qlab wiki!
 Release Notes
 =============
 
+Version 0.5 (upcoming release)
+-----------
+* Fixes simultaneous write commands to all 4 channels in an APS unit -> run() commands now work with all 4 channels enabled
+* Fixes glitches in APS channel output
+* New - specify marker/trigger outputs on APS link lists
+* New - fast error checking of waveform and link list data on APSes
+* Writing link list data to APS is now 3x faster
+* New - full arbitrary-axis pulse generation in PatternGen. Currently implemented for Tektronix target, only.
+* New - single-shot measurement fidelity sweeper
+* New - digital low-pass filtering in digital homodyne (5th order Bessel filter)
+* New - Pauli twirl and interleaved RB overlap tomography routines
+* Improvements to Python APS GUI
+* Qlab experiment GUIs now use a flexible layout manager, so that controls will re-size with the GUI window
+* Fast plot updates, and plotting no longer steals focus from the active window
+* New - QPC initialization routine
+* New - Anritsu spectrum analyzer driver
+
 Version 0.4
 ------------
 * Dramatic speed improvements in PatternGen. pg.bufferPulse() and pg.pulseFunction() are now at least 10x faster.
