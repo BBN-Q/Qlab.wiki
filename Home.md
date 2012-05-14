@@ -3,7 +3,7 @@ Welcome to the Qlab wiki!
 Release Notes
 =============
 
-Version 0.5 (upcoming release)
+Version 0.5
 -----------
 * Fixes simultaneous write commands to all 4 channels in an APS unit -> run() commands now work with all 4 channels enabled
 * Fixes glitches in APS channel output
