@@ -8,6 +8,7 @@ Version 0.6
 * Now uses an HDF5 data storage format. Data loading is now self-contained -- we no longer need to generate experiment loop structures just to plot and manipulate data
 * APS sequence data is now also stored in an HDF5 format. Gone are the days of looking for waveforms or link lists at "#ref/g"...
 * Improved USB interface to APS.
+* KT frequency estimation used to seed Ramsey/Rabi fits
 
 Version 0.5
 -----------
