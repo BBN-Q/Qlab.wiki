@@ -39,7 +39,7 @@ Inputs: integer _force_ - (optional) 1 = force loading of FPGA firmware, 0 = do 
 Description: Performs all initialization tasks on the APS. This method should be called by all user code between `connect()` and all other commands. The driver attempts to detect whether initialization is necessary, and will skip mosts tasks if it detects that the APS is in a ready state. You can force the driver to re-initialize the APS by calling this method with force = 1.
 
 ### setAll(settings)
-Inputs: struct settings - complete APS settings structure
+Inputs: struct _settings_ - complete APS settings structure
 
 Description: A single method for doing all set up tasks for the APS. The settings structure has the following elements:
 * chan_n.enabled
@@ -56,7 +56,7 @@ Inputs: string _path_ - full path to an APS sequence configuration file
 Description: Loads a multi-channel sequence configuration file. `loadConfig()` will enable any channel for which there is waveform/sequence data in the configuration file.
 
 ### loadWaveform(channel, waveform[])
-Inputs: integer _channel_ - target channel (1-4)
+Inputs: integer _channel_ - target channel (1-4)  
 integer array _waveform[]_ - signed 14-bit waveform data in the range (-8191, 8192)
 
 Description: Loads raw waveform data onto a channel of the APS. Use this method only if you do not intend to use that channel for pulse sequencing (this method disables link list mode). To use sequence mode, use `loadConfig()` or `setAll()` instead.
@@ -77,25 +77,25 @@ Inputs: None
 Description: Returns _true_ if any channel of the APS is currently running.
 
 ### setOffset(channel, offset)
-Inputs: integer _channel_ - target channel (1-4)
+Inputs: integer _channel_ - target channel (1-4)  
 float _offset_ - normalized channel offset in range (-1.0, 1.0)
 
 Description: Sets the voltage offset of the specified channel. Note: the APS mimics a voltage offset by shifting the waveform data. Consequently, it is possible to introduce clipping of the waveform by using this method.
 
 ### setAmplitude(channel, offset)
-Inputs: integer _channel_ - target channel (1-4)
+Inputs: integer _channel_ - target channel (1-4)  
 float _offset_ - channel amplitude/scale factor
 
 Description: Sets the channel scale factor. Note: the APS mimics channel amplitude by multiplying the waveform data by the channel scale factor.. It is possible to introduce clipping of the waveform by using this method.
 
 ### setEnabled(channel, enabled)
-Inputs: integer _channel_ - target channel (1-4)
+Inputs: integer _channel_ - target channel (1-4)  
 bool _enabled_ - enabled state of channel
 
 Description: Enables or disables the specified channel.
 
 ### setTriggerDelay(channel, delay)
-Inputs: integer _channel_ - target channel (1-4)
+Inputs: integer _channel_ - target channel (1-4)  
 integer _delay_ - channel trigger/marker delay with respect to the analog output, specified in units of 4 sample increments (e.g. delay = 3 is a 12 sample delay)
 
 Description: Sets a fixed delay of the marker channel associated with a given analog output channel.
