@@ -106,7 +106,7 @@ Description: Sets a fixed delay of the marker channel associated with a given an
 Description: Set or get the sampling rate (in MS/s). Valid inputs are (1200, 600, 300, 100, or 40).
 
 ### triggerSource
-Description: Set the trigger source. Valid inputs are `internal' or `external'.
+Description: Set the trigger source. Valid inputs are 'internal' or 'external'.
 
 ## Examples
 
