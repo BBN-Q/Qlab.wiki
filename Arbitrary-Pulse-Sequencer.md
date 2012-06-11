@@ -48,7 +48,7 @@ Description: A single method for doing all set up tasks for the APS. The setting
 * samplingRate
 * triggerSource
 * seqfile
-where `n' in the channel elements identifies the channel number (1-4). You can see an example usage of `setAll()` below.
+where **n** in the channel elements identifies the channel number (1-4). You can see an example usage of `setAll()` below.
 
 ### loadConfig(path)
 Inputs: string _path_ - full path to an APS sequence configuration file
