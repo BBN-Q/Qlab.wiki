@@ -5,6 +5,7 @@ Usage Topics
 
 * [[Pulse Generation]]
 * [[Arbitrary Pulse Sequencer]]
+* [[Software Requirements]]
 
 Release Notes
 =============
