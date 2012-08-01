@@ -16,9 +16,9 @@
 
 Need to build HDF5 libraries with Clang in order to statically link to them. Download and unzip hdf5 source. Then run:
 ```bash
-export CC=clang
-export CXX=clang++
-CPPFLAGS='-stdlib=libc++' ../configure --prefix=/usr/local/hdf5 --enable-cxx
+mkdir build
+cd build
+CC=clang CXX=clang++ CPPFLAGS='-stdlib=libc++' ../configure --prefix=/usr/local/hdf5 --enable-cxx
 make
 make install
 ```
