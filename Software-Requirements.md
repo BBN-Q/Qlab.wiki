@@ -10,7 +10,7 @@
 * LIBGCC_S_SJLJ-1.DLL 
 * FTDI driver installed
 
-## HDF5 MinGW Build Instructions
+## MinGW HDF5 Build Instructions
 
 ## Mac HDF5 build instructions
 
