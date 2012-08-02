@@ -14,7 +14,8 @@ Windows:
 * LIBGCC_S_SJLJ-1.DLL 
 
 OS X:
-* Clang build of HDF5 libraries. 
+* Clang build of HDF5 libraries.
+ 
 # Building and Packaging Instructions
 ## HDF5
 ### MinGW HDF5 Build Instructions
