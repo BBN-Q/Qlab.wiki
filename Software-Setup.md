@@ -4,13 +4,17 @@
 * Matlab >= 2011a
 
 ## libaps Driver
+All platforms:
+* FTDI driver installed
 
-* Local builds of HDF5 dlls: hdf5.dll and hdf5_cpp.dll (OS X and Windows)
+Windows:
+* MinGW build of HDF5 libraries: hdf5.a and hdf5_cpp.a 
 * libwinpthread-1.dll 
 * libstdc++-6.dll
 * LIBGCC_S_SJLJ-1.DLL 
-* FTDI driver installed
 
+OS X:
+* Clang build of HDF5 libraries. 
 # Building and Packaging Instructions
 ## HDF5
 ### MinGW HDF5 Build Instructions
