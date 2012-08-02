@@ -1,7 +1,7 @@
 # Requirements and Dependencies
 ## General
 
-* Matlab > 2011a
+* Matlab >= 2011a
 
 ## libaps Driver
 
