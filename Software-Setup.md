@@ -5,7 +5,7 @@
 
 ## libaps Driver
 
-* Local builds of HDF5 dlls: hdf5.dll and hdf5_cpp.dll
+* Local builds of HDF5 dlls: hdf5.dll and hdf5_cpp.dll (OS X and Windows)
 * libwinpthread-1.dll 
 * libstdc++-6.dll
 * LIBGCC_S_SJLJ-1.DLL 
