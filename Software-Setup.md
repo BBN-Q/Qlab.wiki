@@ -3,7 +3,7 @@
 
 Download the latest `aps-release-vX.X.zip` file from the downloads tab in the repository. To use these drivers outside of the Qlab suite, you simply need to add the relevant paths to your MATLAB or python code.
 
-To add APS driver to an existing Qlab installation, download the same `aps-release-vX.X.zip` file. Copy the `bitfiles` directory to `QLABROOT/hardware/APS/` and copy `libaps-cpp/build32` and `libaps-cpp/build64` to `QLABROOT/hardware/APS/libaps-cpp/`.
+To add the APS driver to an existing Qlab installation, download the same `aps-release-vX.X.zip` file. Copy the `bitfiles` directory to `QLABROOT/hardware/APS/` and copy `libaps-cpp/build32` and `libaps-cpp/build64` to `QLABROOT/hardware/APS/libaps-cpp/`.
 
 ## Full Qlab suite
 
