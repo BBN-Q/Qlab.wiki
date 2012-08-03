@@ -10,6 +10,11 @@ Usage Topics
 Release Notes
 =============
 
+Version 0.7
+-----------
+* Multi-channel pulse compiler
+* Completely re-written libaps driver. Data transfers are roughly 10x faster (down to 11ms per channel of link list data). Supports a basic streaming mode to continuously send banks of link list data to the device. Pushed much more of the model into the C/C++ layer, so that MATLAB and python drivers are now just thin wrappers around the same base code.
+
 Version 0.6
 -----------
 * Now uses an HDF5 data storage format. Data loading is now self-contained -- we no longer need to generate experiment loop structures just to plot and manipulate data
