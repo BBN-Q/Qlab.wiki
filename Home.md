@@ -10,6 +10,10 @@ Usage Topics
 Release Notes
 =============
 
+Version 0.7.1
+-------------
+* **bug fix** - APS driver now correctly handles sequence files with only a single bank of data per channel
+
 Version 0.7
 -----------
 * Multi-channel pulse compiler
