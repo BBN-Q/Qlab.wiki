@@ -57,7 +57,7 @@ Description: Loads a multi-channel sequence configuration file. `loadConfig()` w
 
 ### loadWaveform(channel, waveform[])
 Inputs: integer _channel_ - target channel (1-4)  
-integer array _waveform[]_ - signed 14-bit waveform data in the range (-8191, 8192)
+integer array _waveform[]_ - signed integer waveform data in the range (-8191, 8192) or float data in the range (-1,1). 
 
 Description: Loads raw waveform data onto a channel of the APS. Use this method only if you do not intend to use that channel for pulse sequencing (this method disables link list mode). To use sequence mode, use `loadConfig()` or `setAll()` instead.
 
