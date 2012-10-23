@@ -10,6 +10,13 @@ Usage Topics
 Release Notes
 =============
 
+Upcoming release
+-------------
+* Completely re-written APS firmware. New features include: 2x waveform memory, 4x link list memory, faster data transfers, internal trigger intervals, smaller minimum LL entry size (8 samples), and pulsing idle LED.
+* Microwave source driver updates to work with GPIB or ethernet connections
+* Alazar card now works with muWaveSweep and TimeDomain
+* AWG settings now updated whenever TimeDomain.json is updated
+
 Version 0.7.1
 -------------
 * **bug fix** - APS driver now correctly handles sequence files with only a single bank of data per channel
