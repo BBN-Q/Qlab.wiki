@@ -10,7 +10,7 @@ Usage Topics
 Release Notes
 =============
 
-Upcoming release
+Version 0.8
 -------------
 * Completely re-written APS firmware. New features include: 2x waveform memory, 4x link list memory, faster data transfers, internal trigger intervals, smaller minimum LL entry size (8 samples), and pulsing idle LED.
 * Microwave source driver updates to work with GPIB or ethernet connections
