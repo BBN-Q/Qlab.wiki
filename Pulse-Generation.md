@@ -28,6 +28,17 @@ Use the MATLAB commands `setpref('qlab', 'pulseParamsBundleFile', path)` and `se
 * samplingRate - the output sample rate of the channel in GS/s.
 * linkList - set to true to enable link list generation (i.e. if using this channel with a BBN APS)
 
+Pulse Labels
+------------
+
+PatternGen understands the following pulse labels. Use of one of these labels essentially chooses certain parameters from the defaults passed in to the PatternGen constructor.
+* Pulses with fixed amplitudes - Xp, Xm, X90p, X90m, X45p, X45m, Yp, ..., Up, ..., U90m
+* Pulses with variable amplitude - Xtheta, Ytheta, Utheta
+* Flux pulses - (variable amp) Zf, (fixed amp) Zp, Zm, Z90p, Z90m
+* Measurement pulses - M
+
+The first letter of the pulse label indicates the rotation axis (the 'angle' parameter) of the pulse. So, X90p is a rotation about X, Y90p is a rotation about Y, and U90p means that you will specify the angle.
+
 Example use
 -----------
 
