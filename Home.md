@@ -10,6 +10,21 @@ Usage Topics
 Release Notes
 =============
 
+Version 0.9
+-----------
+New features:
+* Berkeley Nucleonics driver
+* PhaseMatrix driver
+* compact PatternGen itializers (e.g. `pg = PatternGen("q1")` where "q1" is a valid qubit label)
+* Re-organized pattern generation to use new Pulse class. Adds pretty-printing of pulse sequences with `pg.print()`
+* Fancy Python-based sequence plotter
+* Expanded APS memory to 32k waveform points and 8k LL entries
+* Robust tomography sequences and analysis
+
+Fixes:
+* Found and fixed various edge cases in APS data streaming
+* Trigger pulses now work on the APS, even for trigger delays greater than the length of the current entry
+
 Version 0.8
 -------------
 * Completely re-written APS firmware. New features include: 2x waveform memory, 4x link list memory, faster data transfers, internal trigger intervals, smaller minimum LL entry size (8 samples), and pulsing idle LED.
