@@ -13,7 +13,7 @@ See the front page of the Qlab repo.
 ## General Requirements
 
 * The full Qlab suite requires Matlab >= 2011a. If you are only using the APS code, 2010a or later will do.
-* The APS GUI requires, Python 2.7 or newer (has not been tested on Python 3) and the following packages: [PySide](http://qt-project.org/wiki/PySide) and h5py
+* The APS GUI requires, Python 2.7 or newer (has not been tested on Python 3) and the following packages: [PySide](http://qt-project.org/wiki/PySide) and h5py. You also need a recent version of [Qt](http://qt-project.org/downloads) (we test with Qt 4.8.x)
 
 ## libaps Driver
 All platforms:
