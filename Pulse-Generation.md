@@ -1,10 +1,10 @@
 Pulse Generation
 ================
-Pulses specified using the `PatternGen` class. The pulse and channel parameters are stored in two parameter files.
+Pulses specified using the `PatternGen` class. The pulse and channel parameters are stored in two json encoded parameter files: the *pulseParams.json* file which gives calibration and timing information and the *Qubit2ChannelMap.json* which maps the logical qubit channels to physical AWG channels.  Currently the BBN-APS and Tektronix 5000 AWGs are supported out of the box. These files contain pulse parameters keyed to qubit names and channel names. The JSON format is human-readable, but you can also use `PulseParamGUI` to create/edit the `pulseParam.json` file.
 
 Initial setup
 -------------
-Use the MATLAB commands `setpref('qlab', 'pulseParamsBundleFile', path)` and `setpref('qlab', 'Qubit2ChannelMap', path)` to set the path where these files are stored (eg. `experiments/muWaveDetection/cfg/pulseParams.json` and `experiments/muWaveDetection/cfg/Qubit2Channel.json`). To create the initial versions of these parameter files, copy the 'example' files in the `cfg` directory (e.g. copy `pulseParams.example.json` to `pulseParams.json`). These files contain pulse parameters keyed to qubit names and channel names. The JSON format is human-readable, but you can also use `PulseParamGUI` to create/edit the `pulseParam.json` file.
+Use the MATLAB commands `setpref('qlab', 'pulseParamsBundleFile', path)` and `setpref('qlab', 'Qubit2ChannelMap', path)` to set the path where these files are stored (eg. `experiments/muWaveDetection/cfg/pulseParams.json` and `experiments/muWaveDetection/cfg/Qubit2Channel.json`). To create the initial versions of these parameter files, copy the 'example' files in the `cfg` directory (e.g. copy `pulseParams.example.json` to `pulseParams.json`). 
 
 ### Parameters keyed to qubit name
 
