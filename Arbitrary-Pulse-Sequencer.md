@@ -101,12 +101,16 @@ integer _delay_ - channel trigger/marker delay with respect to the analog output
 Description: Sets a fixed delay of the marker channel associated with a given analog output channel.
 
 ## Properties
+These can be get/set. 
 
 ### samplingRate
 Description: Set or get the sampling rate (in MS/s). Valid inputs are (1200, 600, 300, 100, or 40).
 
 ### triggerSource
 Description: Set the trigger source. Valid inputs are 'internal' or 'external'.
+
+### triggerInterval
+Description: The internal trigger interval in seconds. Min value is 3.3ns and maximum is 14 seconds. 
 
 ## Examples
 
