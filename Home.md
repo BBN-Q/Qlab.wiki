@@ -3,7 +3,7 @@ Welcome to the Qlab wiki!
 Usage Topics
 =====
 
-* [[Pulse Generation]]
+* [[Pulse Sequence Generation]]
 * [[Arbitrary Pulse Sequencer]]
 * [[Software Setup]]
 
