@@ -100,6 +100,18 @@ integer _delay_ - channel trigger/marker delay with respect to the analog output
 
 Description: Sets a fixed delay of the marker channel associated with a given analog output channel.
 
+### setRunMode(channel, mode)
+Inputs: integer _channel_ - target channel (1-4)  
+integer _mode_ - sequence or waveform mode enumerated by APS.RUN_SEQUENCE and APS.RUN_WAVEFORM.
+
+Description: Sets the APS channel in sequence or waveform mode. Waveform mode will simply play the channel waveform memory. Sequence mode will play the link-list sequence. 
+
+### setRepeatMode(channel, mode)
+Inputs: integer _channel_ - target channel (1-4)  
+integer _mode_ - triggered or continuous waveform mode enumerated by 1 = continuous and 0 = triggered. 
+
+Description: Sets the APS channel in either triggered or continuous looped waveform mode.  Applies only to waveform mode and has no effect on sequence mode. 
+
 ## Properties
 These can be get/set. 
 
