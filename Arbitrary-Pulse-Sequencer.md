@@ -114,7 +114,9 @@ Description: The internal trigger interval in seconds. Min value is 3.3ns and ma
 
 ## Examples
 
-This example uses`setAll()` rather than calling individual methods.
+### Sequence Files
+
+This example uses`setAll()` on a settings structure rather than calling individual methods.
 
 ```matlab
     % create settings structure
@@ -158,12 +160,16 @@ The same thing can be accomplished with calls to individual methods:
     % set up channels
     aps.setAmplitude(1, 1.0);
     aps.setOffset(1, 0);
+    aps.setEnabled(1,true);
     aps.setAmplitude(2, 1.0);
     aps.setOffset(2, 0);
+    aps.setEnabled(2,true);
     aps.setAmplitude(3, 0.8);
     aps.setOffset(3, 0.1);
+    aps.setEnabled(3,true);
     aps.setAmplitude(4, 1.2);
     aps.setOffset(4, -0.05);
+    aps.setEnabled(4,true);
     
     % load pulse sequence
     aps.loadConfig(`Ramsey/Ramsey.h5');
@@ -171,6 +177,36 @@ The same thing can be accomplished with calls to individual methods:
     % configure output rate and trigger source
     aps.samplingRate = 1200;
     aps.triggerSource = `external';
+    
+    aps.run();
+
+    % acquire data...
+    
+    aps.stop();
+    aps.disconnect();
+```
+
+### Waveform mode 
+
+It is also possible to play single waveforms in either a triggered or continuous-loop fashion.  
+
+```matlab
+    aps = deviceDrivers.APS();
+    aps.connect(0);
+    aps.init();
+    
+    % configure the APS
+    % set up channels
+    aps.setAmplitude(1, 1.0);
+    aps.setOffset(1, 0);
+    aps.setEnabled(1,true);
+    
+    % load waveform in float mode (scaled (-1-1))
+    aps.loadWaveform(1, exp(-(linspace(-2,2,100).^2)));
+
+    % configure output rate and trigger source
+    aps.triggerSource = `internal';
+    aps.triggerInterval = '20e-3';
     
     aps.run();
 
