@@ -10,6 +10,13 @@ Usage Topics
 Release Notes
 =============
 
+Version 0.10
+-----------
+* RB tomography sequences and analysis
+* FFTScope utility
+* APS streaming fixes
+* Fixes APS hot-plug crash bug
+
 Version 0.9
 -----------
 New features:
