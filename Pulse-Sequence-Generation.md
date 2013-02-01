@@ -6,7 +6,7 @@ Initial setup
 -------------
 Startup Matlab and move into the base directory of the QLab package.  There there is an install script: `installQlab.m`.  Run the script and it will ask for a few directory locations:
 
-1. The location of the the configuration files. 
+1. The location of the the configuration files.  This is usually `QLABROOT/experiments/muWaveDetection/cfg'.  
 2. The location where you want the created AWG files to be put.
 3. The location of the PyQLab package.  This is only necessary for the pulse sequence plotter and can be left empty.
 
