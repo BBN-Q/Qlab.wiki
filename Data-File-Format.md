@@ -8,7 +8,8 @@ The number of DataSet groups contained in the file
 `version`
 The version number of the file format. Currently 2.0.
 
-## /header
+### Elements
+`header`
 A JSON struct containing the settings used to run the experiment.
 
 ## /DataSet1 ... /DataSetN
