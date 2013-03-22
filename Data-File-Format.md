@@ -1,4 +1,4 @@
-By default, the Qlab `ExpManager` uses an `HDF5DataHandler` to write data to file[note1][1]. This data handler produces HDF5 files (.h5) with the following structure:
+By default, the Qlab `ExpManager` uses an `HDF5DataHandler` to write data to file<sup>1</sup>. This data handler produces HDF5 files (.h5) with the following structure:
 
 ## Top level
 ### Attributes
@@ -37,5 +37,6 @@ A vector of points representing the coordinates along the second axis of the dat
 `zpoints` (3+ dim only)
 A vector of points representing the coordinates along the third axis of the data
 
-
-[note1]: You can supply your own data handler if it supports the same open/write/close interface.
+Notes
+------
+1. You can supply your own data handler if it supports the same open/write/close interface.
