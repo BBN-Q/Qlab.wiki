@@ -1,4 +1,4 @@
-By default, the Qlab `ExpManager` uses an `HDF5DataHandler` to write data to file<sup>1</sup>. This data handler produces HDF5 files (.h5) with the following structure:
+By default, the Qlab `ExpManager` uses an `HDF5DataHandler` to write data to HDF5 (.h5) files<sup>1</sup>. The `loadData()` method in analysis/ can be used to read this file into MATLAB. If you want to write your own reader, the HDF5 file has the following structure:
 
 ## Top level
 ### Attributes
