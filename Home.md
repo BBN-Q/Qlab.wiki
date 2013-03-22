@@ -6,6 +6,7 @@ Usage Topics
 * [[Pulse Sequence Generation]]
 * [[Arbitrary Pulse Sequencer]]
 * [[Software Setup]]
+* [[Data File Format]]
 
 Release Notes
 =============
