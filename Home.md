@@ -11,6 +11,15 @@ Usage Topics
 Release Notes
 =============
 
+Version 1.0
+-----------
+This version represents a large departure from the previous API.
+* New, more easily scriptable ExpManager class
+* GUIs to create settings files now in PyQLab repo
+* Asynchronous data acquisition and plotting/looping, for nearly continuous streaming of single-shot data
+* Easily extend to an arbitrary number of measurement channels, including correlation channels.
+* **Driver**: Holzworth HS9000
+
 Version 0.10
 -----------
 * RB tomography sequences and analysis
