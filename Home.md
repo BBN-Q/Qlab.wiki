@@ -55,6 +55,19 @@ Finally, you initialize and run the experiment.
 Release Notes
 =============
 
+Version 1.1
+-----------
+* 64-bit Labbrick driver
+* Tracked spectroscopy example
+* Logistic regression filter in SingleShot experiment
+* Bug fix for compiling APS files with padded waveforms (varients)
+* Allow full SSB modulation on the APS
+* Use human-readable parameters in digitizer settings (Acqiris and Alazar drivers)
+* Allow amp/phase, real/imag, or amp/phase/real/imag (quad) plotting
+* Test for APS phase lock on `APS.init()`
+* **Much** faster Alazar data processing via `processBuffer` and `processBufferAvg` mex files (at least 8x speed increase in digitizer mode). Now fast enough to continuously stream at 500 MS/s.
+* Faster channelization with a polyphase resampling FIR filter for decimation (implemented with a mex file).
+
 Version 1.0
 -----------
 This version represents a large departure from the previous API.
