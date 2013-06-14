@@ -8,6 +8,50 @@ Usage Topics
 * [[Software Setup]]
 * [[Data File Format]]
 
+General Structure
+================
+
+The `ExpManager` class provides the base interface for running experiments. It offers instrument management (connections, initialization), sweeps, measurement filters, and asynchronous data taking and processing. It is easier to understand this class by looking at an example use (cribbed from ExpScripter.example.m):
+```MATLAB
+exp = ExpManager();
+exp.dataFileHandler = HDF5DataHandler('myfilename.h5');
+
+expSettings = jsonlab.loadjson('mysettings.json'));
+instrSettings = expSettings.instruments;
+sweepSettings = expSettings.sweeps;
+measSettings = expSettings.measurements;
+
+for instrument = fieldnames(instrSettings)'
+    instrName = instrument{1};
+    instr = InstrumentFactory(instrName);
+    add_instrument(exp, instrName, instr, instrSettings.(instrName));
+end
+
+sweepct = 1
+for sweep = fieldnames(sweepSettings)'
+    add_sweep(exp, sweepct, SweepFactory(sweepSettings.(sweep{1}), exp.instruments));
+    sweepct = sweepct + 1;
+end
+
+dh1 = MeasFilters.DigitalHomodyne(measSettings.M1);
+add_measurement(exp, 'M1', dh1);
+
+exp.init();
+exp.run();
+```
+
+### Explanation
+
+After creating an `ExpManager` object, we add a data file handler that will accept `write` commands as we take data. The `HDF5DataHandler` will store the data in an HDF5 file.
+
+Next, we add instruments to the experiment with the `add_instrument` method. We take advantage of the `InstrumentFactory` method to lookup the instrument type and address from an instruments JSON file.
+
+Then we add sweeps with the `add_sweeps` method. A `SweepFactory` method constructs a sweep object from a settings structure. The `sweepct` controls the order of sweeps, with `sweepct=1` being the outer-most sweep.
+
+The last step adds a measurement filter with the `add_measurement` method. The `DigitalHomodyne` filter applies a boxcar filter to a signal with a given bandwidth and IF frequency.
+
+Finally, you initialize and run the experiment.
+
 Release Notes
 =============
 
