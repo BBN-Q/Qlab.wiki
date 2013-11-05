@@ -55,6 +55,19 @@ Finally, you initialize and run the experiment.
 Release Notes
 =============
 
+Version 1.2
+-----------
+* Re-wrote Tek5014 driver (simpler and API consistency with APS)
+* StateComparator measurement filter for thresholding
+* Data variance fixes
+* Uses QGL for calibration experiments
+* Renamed preference 'ChannelParams' to 'ChannelParamsFile' for consistency with other preferences
+* load_data() can take a filename argument
+* Drivers for Kepco power supply, SRS lock-in, and Picosecond Pulse Labs pulse generator
+* mex function `dotFirstDim` for faster kernel application in DigitalHomodyne
+* Adds trace preservation constraint to QPT SDP
+* Fixes scope plotter on non-segment sweeps
+
 Version 1.1
 -----------
 * 64-bit Labbrick driver
