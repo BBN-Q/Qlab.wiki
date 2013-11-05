@@ -31,7 +31,37 @@ OS X:
 * Clang build of HDF5 libraries.
  
 # Building and Packaging Instructions
-## HDF5
+
+## Windows 
+
+We use the mingw-builds distribution for the latest and greatest gcc built using the [MinGW-w64 project](http://mingw-w64.sourceforge.net/).  We use either MSYS or Cygwin to provide a POSIX environment for building in. 
+
+1. [Download](http://sourceforge.net/projects/mingwbuilds/files/mingw-builds-install/mingw-builds-install.exe/download) and install the latest mingw-builds distributions using the GUI installer. There a good explanation of the different versions [here](http://mingw-w64.sourceforge.net/download.php) but we use SEH exceptions and and posix threads for C++11 threading. 
+2. For using MSYS [download](https://sourceforge.net/projects/mingw/files/latest/download) the latest MinGW gui installer and install the msys-base package.  Don't bother installing the mingw package as we will use the mingw-builds compiler from above. 
+ 
+
+### HDF5
+
+HDF5 is a real pain to build because the have some complicated meta-building process where the build code writes more code.  However, it is not too bad with the latest versions.  
+
+1. We'll use cmake to set things up. [Download](http://www.cmake.org/cmake/resources/software.html) the zip distribution and add the bin folder inside to your msys path:
+```bash
+ export PATH=$PATH:/path/to/cmake/bin
+```
+2. Download the latest HDF5 source from [here](http://www.hdfgroup.org/HDF5/release/obtainsrc.html). 
+3. Move into the src directory, make a build folder and move into it.  
+3. Start the cmake gui with
+```
+cmake-gui ../
+```
+4. The GUI will fire up with the appropriate build and src directories.  Hit "Configure" to start things and choose MinGW MakeFiles with default native compilers. For some reason the first try flakes out because it doesn't find the C++ compiler so try again and it works. 
+5. cmake doesn't pick up a necessary library so add -lws2_32 to both CMAKE_C_STANDARD_LIBRARIES and CMAKE_CXX_STANDARD_LIBRARIES. You can also choose a new install path with CMAKE_INSTALL_PREFIX. 
+6. Also setup to build the shared and C++ libraries with HDF5_BUILD_CPP_LIB and BUILD_SHARED_LIB. 
+7. Hit generate to create the makefiles and exit.
+8. Build and install with
+```bash
+mingw-make install. 
+```
 ### MinGW HDF5 Build Instructions
 
 Prerequisites:
@@ -58,7 +88,10 @@ ctest . -C Release
 make install
 ```
 
-### Mac HDF5 build instructions
+## OS X
+
+OS X mostly works out of the box with the latest XCode installed. 
+### HDF5 build instructions
 
 Need to build HDF5 libraries with Clang in order to statically link to them. Download and unzip hdf5 source. Then run:
 ```bash
