@@ -57,6 +57,7 @@ Release Notes
 
 Version 1.2
 -----------
+* Fixed BBNAPS waveform mode bug that cut off the last 8 points of the waveform
 * Re-wrote Tek5014 driver (simpler and API consistency with APS)
 * StateComparator measurement filter for thresholding
 * Data variance fixes
