@@ -54,23 +54,24 @@ HDF5 is a real pain to build because of some complicated meta-building process w
 cmake-gui ../
 ```
 4. The GUI will fire up with the appropriate build and src directories.  Hit "Configure" to start things and choose MSYS MakeFiles with default native compilers. For some reason the first try might flake out because it doesn't find the C++ compiler so try again and it works. 
-5. cmake doesn't pick up a necessary library so add -lws2_32 to both CMAKE_C_STANDARD_LIBRARIES and CMAKE_CXX_STANDARD_LIBRARIES. You can also choose a new install path with CMAKE_INSTALL_PREFIX. 
-6. Also setup to build the shared and C++ libraries with HDF5_BUILD_CPP_LIB and BUILD_SHARED_LIB. 
+5. cmake doesn't pick up a necessary library so add -lws2_32 to both ```CMAKE_C_STANDARD_LIBRARIES``` and ```CMAKE_CXX_STANDARD_LIBRARIES```. You can also choose a new install path with ```CMAKE_INSTALL_PREFIX```. 
+6. Also setup to build the shared and C++ libraries with ```HDF5_BUILD_CPP_LIB``` and ```BUILD_SHARED_LIB```. 
 7. Hit generate to create the makefiles and exit.
 8. Build and install with:
 ```bash
-make install. 
+make install 
 ```
 
 ### MinGW Winpcap
 
-For some unclear reason the winpcap binaries seg. fault when called from mingw gcc compiled code so we have to build our own.  With the latest version of winpcap they have 
+For some unclear reason the winpcap binaries seg. fault when called from mingw gcc compiled code so we have to build our own.  With the latest version of winpcap they are close to working with MinGW but not quite.  Get the Donovan patched version from Blake or Colm.
 
 
 
 ## OS X
 
 OS X mostly works out of the box with the latest XCode installed. 
+
 ### HDF5 build instructions
 
 Need to build HDF5 libraries with Clang in order to statically link to them. Download and unzip hdf5 source. Then run:
