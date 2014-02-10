@@ -22,7 +22,7 @@ All platforms:
 * FTDI driver installed
 
 Windows:
-* MinGW build of HDF5 libraries: hdf5.a and hdf5_cpp.a 
+* MinGW build of HDF5 libraries: hdf5.lib and hdf5_cpp.lib 
 * libwinpthread-1.dll 
 * libstdc++-6.dll
 * LIBGCC_S_SJLJ-1.DLL 
@@ -34,14 +34,14 @@ OS X:
 
 ## Windows 
 
-We use the mingw-builds distribution for the latest and greatest gcc built using the [MinGW-w64 project](http://mingw-w64.sourceforge.net/).  We use either MSYS or Cygwin to provide a POSIX environment for building in.  This setup has been tested with mingwbuilds gcc 4.8.1; HDF5 1.8.11; cmake 2.8.12 and a patched winpcap 4.1.3. 
+We use the mingw-builds distribution for the latest and greatest gcc built using the [MinGW-w64 project](http://mingw-w64.sourceforge.net/).  We use either MSYS or Cygwin to provide a POSIX environment for building in.  This setup has been tested with mingwbuilds gcc 4.8.1; HDF5 1.8.12; cmake 2.8.12.
 
 1. [Download](http://sourceforge.net/projects/mingwbuilds/files/mingw-builds-install/mingw-builds-install.exe/download) and install the latest mingw-builds distributions using the GUI installer. There a good explanation of the different versions [here](http://mingw-w64.sourceforge.net/download.php) but we use SEH exceptions and and posix threads for C++11 threading. 
 2. For using MSYS [download](https://sourceforge.net/projects/mingw/files/latest/download) the latest MinGW gui installer and install the msys-base package.  Don't bother installing the mingw package as we will use the mingw-builds compiler from above. 
  
 ### HDF5
 
-HDF5 is a real pain to build because of some complicated meta-building process where the build code writes more code.  However, it is not too bad with the latest versions.  
+HDF5 can be a pain to build because of some complicated meta-building process where the build code writes more code.  However, it has not been too bad with the latest versions.  
 
 1. We'll use cmake to set things up. [Download](http://www.cmake.org/cmake/resources/software.html) the zip distribution and add the bin folder inside to your msys path:
 ```bash
@@ -50,23 +50,18 @@ HDF5 is a real pain to build because of some complicated meta-building process w
 2. Download the latest HDF5 source from [here](http://www.hdfgroup.org/HDF5/release/obtainsrc.html). 
 3. Move into the src directory, make a build folder and move into it.  
 3. Start the cmake gui with
-```
+```bash
 cmake-gui ../
 ```
 4. The GUI will fire up with the appropriate build and src directories.  Hit "Configure" to start things and choose MSYS MakeFiles with default native compilers. For some reason the first try might flake out because it doesn't find the C++ compiler so try again and it works. 
-5. cmake doesn't pick up a necessary library so add -lws2_32 to both ```CMAKE_C_STANDARD_LIBRARIES``` and ```CMAKE_CXX_STANDARD_LIBRARIES```. You can also choose a new install path with ```CMAKE_INSTALL_PREFIX```. 
-6. Also setup to build the shared and C++ libraries with ```HDF5_BUILD_CPP_LIB``` and ```BUILD_SHARED_LIB```. 
-7. Hit generate to create the makefiles and exit.
-8. Build and install with:
+5. cmake doesn't pick up a necessary library so add -lws2_32 to both ```CMAKE_C_STANDARD_LIBRARIES``` and ```CMAKE_CXX_STANDARD_LIBRARIES```.  You may have to enable the "Advanced" check box to see these. 
+6. Setup to build the shared and C++ libraries by enabling ```HDF5_BUILD_CPP_LIB``` and ```BUILD_SHARED_LIB```. 
+7. You can also choose a new install path with ```CMAKE_INSTALL_PREFIX```. 
+8. Hit generate to create the makefiles and exit.
+9. Build and install with:
 ```bash
 make install 
 ```
-
-### MinGW Winpcap
-
-For some unclear reason the winpcap binaries seg. fault when called from mingw gcc compiled code so we have to build our own.  With the latest version of winpcap they are close to working with MinGW but not quite.  Get the Donovan patched version from Blake or Colm.
-
-
 
 ## OS X
 
