@@ -38,7 +38,13 @@ We use the mingw-builds distribution for the latest and greatest gcc built using
 
 1. [Download](http://sourceforge.net/projects/mingwbuilds/files/mingw-builds-install/mingw-builds-install.exe/download) and install the latest mingw-builds distributions using the GUI installer. There a good explanation of the different versions [here](http://mingw-w64.sourceforge.net/download.php) but we use SEH exceptions and and posix threads for C++11 threading. 
 2. For using MSYS [download](https://sourceforge.net/projects/mingw/files/latest/download) the latest MinGW gui installer and install the msys-base package.  Don't bother installing the mingw package as we will use the mingw-builds compiler from above. 
- 
+3. You can use the MSYS shell with a particular mingw-builds compiler by adding compiler to the path or use a script to launch the shell.
+```bat
+echo off
+set PATH=C:\Program Files\mingw-builds\x64-4.8.1-posix-seh-rev5\mingw64\bin;%PATH%
+rem echo %PATH%
+C:\MinGW\msys\1.0\msys.bat --rxvt
+``` 
 ### HDF5
 
 HDF5 can be a pain to build because of some complicated meta-building process where the build code writes more code.  However, it has not been too bad with the latest versions.  
