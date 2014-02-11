@@ -34,7 +34,7 @@ OS X:
 
 ## Windows 
 
-We use the mingw-builds distribution for the latest and greatest gcc built using the [MinGW-w64 project](http://mingw-w64.sourceforge.net/).  We use either MSYS or Cygwin to provide a POSIX environment for building in.  This setup has been tested with mingwbuilds gcc 4.8.1 (needed to avoid this [bug](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=52015); HDF5 1.8.12; cmake 2.8.12.
+We use the mingw-builds distribution for the latest and greatest gcc built using the [MinGW-w64 project](http://mingw-w64.sourceforge.net/).  We use either MSYS or Cygwin to provide a POSIX environment for building in.  This setup has been tested with mingwbuilds gcc 4.8.1 (needed to avoid this [bug](http://gcc.gnu.org/bugzilla/show_bug.cgi?id=52015)); HDF5 1.8.12; cmake 2.8.12.
 
 1. [Download](http://sourceforge.net/projects/mingwbuilds/files/mingw-builds-install/mingw-builds-install.exe/download) and install the latest mingw-builds distributions using the GUI installer. There a good explanation of the different versions [here](http://mingw-w64.sourceforge.net/download.php) but we use SEH exceptions and and posix threads for C++11 threading. 
 2. For using MSYS [download](https://sourceforge.net/projects/mingw/files/latest/download) the latest MinGW gui installer and install the msys-base package.  Don't bother installing the mingw package as we will use the mingw-builds compiler from above. 
