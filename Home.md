@@ -33,7 +33,11 @@ for sweep = fieldnames(sweepSettings)'
     sweepct = sweepct + 1;
 end
 
-dh1 = MeasFilters.DigitalHomodyne('M1', measSettings.M1);
+% data source for M1
+ch1raw = MeasFilters.RawStream('Ch1Raw', measSettings.Ch1Raw);
+add_measurement(exp, 'Ch1Raw', ch1raw);
+
+dh1 = MeasFilters.KernelIntegration('M1', measSettings.M1);
 add_measurement(exp, 'M1', dh1);
 
 exp.init();
