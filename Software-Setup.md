@@ -75,13 +75,9 @@ OS X mostly works out of the box with the latest XCode installed.
 
 ### HDF5 build instructions
 
-Need to build HDF5 libraries with Clang in order to statically link to them. Download and unzip hdf5 source. Then run:
+Install with `brew`:
 ```bash
-mkdir build
-cd build
-CC=clang CXX=clang++ CPPFLAGS='-stdlib=libc++' ../configure --prefix=/usr/local/hdf5 --enable-cxx
-make
-make install
+brew install --c++11 --with-cxx
 ```
 
 ## py2exe of Python APS GUI
