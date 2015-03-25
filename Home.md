@@ -52,7 +52,7 @@ Next, we add instruments to the experiment with the `add_instrument` method. We 
 
 Then we add sweeps with the `add_sweeps` method. A `SweepFactory` method constructs a sweep object from a settings structure. The `sweepct` controls the order of sweeps, with `sweepct=1` being the outer-most sweep.
 
-The last step adds a measurement filter with the `add_measurement` method. The `DigitalHomodyne` filter applies a boxcar filter to a signal with a given bandwidth and IF frequency.
+The last step adds a measurement filter with the `add_measurement` method. The `RawStream` filter simply selects one of the physical channels from the digitizer, while the `KernelIntegration` filter allows one to filter the raw stream with an arbitrary linear filter (e.g. a boxcar filter or a matched filter).
 
 Finally, you initialize and run the experiment.
 
