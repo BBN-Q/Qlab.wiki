@@ -16,7 +16,7 @@ The `ExpManager` class provides the base interface for running experiments. It o
 exp = ExpManager();
 exp.dataFileHandler = HDF5DataHandler('myfilename.h5');
 
-expSettings = jsonlab.loadjson('mysettings.json'));
+expSettings = json.read('mysettings.json'));
 instrSettings = expSettings.instruments;
 sweepSettings = expSettings.sweeps;
 measSettings = expSettings.measurements;
@@ -33,7 +33,7 @@ for sweep = fieldnames(sweepSettings)'
     sweepct = sweepct + 1;
 end
 
-dh1 = MeasFilters.DigitalHomodyne(measSettings.M1);
+dh1 = MeasFilters.DigitalHomodyne('M1', measSettings.M1);
 add_measurement(exp, 'M1', dh1);
 
 exp.init();
