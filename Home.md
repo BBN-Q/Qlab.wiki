@@ -56,6 +56,10 @@ The last step adds a measurement filter with the `add_measurement` method. The `
 
 Finally, you initialize and run the experiment.
 
+## Measurement Filters
+
+Measurement filters work on a producer-consumer model. Each `MeasFilter` identifies a `dataSource` and listens to the `DataReady` events fired by the source. The sources can be either other `MeasFilter`s or scopes/digitizers. The minimal chain of `MeasFilter`s depends on the choice of digitizer. For a standard ADC card that does little or no additional processing of the input data, one needs a `RawStream` -> `KernelIntegration` chain, or a `RawStream` -> `DigitalDemod` -> `KernelIntegration` chain to reduce the input data to a single complex value per segment. Our custom firmware for the II X6 does this data reduction on the card, and one can choose an already reduced data stream with the `StreamSelector` filter.
+
 Release Notes
 =============
 
