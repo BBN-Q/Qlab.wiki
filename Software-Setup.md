@@ -71,7 +71,8 @@ OS X mostly works out of the box with the latest XCode installed.
 
 Install with `brew`:
 ```bash
-brew install --c++11 --with-cxx
+brew tap homebrew/science
+brew install hdf5 --c++11 --with-cxx
 ```
 
 ## py2exe of Python APS GUI
